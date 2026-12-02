@@ -37,7 +37,9 @@ Give it the GLB from Rig (or Animate). It writes one GLB with:
   meant to have both (a glowing circlet and glowing lines; the hands stay dark); **Let large areas glow** turns the
   8 % cap off, for a figure meant to glow wide (runes all over, a lava golem); since 0.1.15 no glow on slivers of
   hair in the glow's own colour (a red glow for a coat's trims lit the brightest bits of red hair as flecks: a bit
-  with the same red all round that is no brighter than it stays paint, trims and bright lines on dark plates glow);
+  with the same red all round that is no brighter than it stays paint, trims and bright lines on dark plates glow;
+  since 0.1.16 "all round" is also measured on the figure itself, across the atlas's seams, so a sliver of hair
+  packed in the atlas beside black cloth, or beside nothing, stays paint too);
 - a **look**: `clean` (the default since 0.1.7), which mirrors a fifth of a bright room's light, so a dark coat stays
   dark and colours stay full in engines and viewers that light with a bright environment, or `stylized`, the usual
   material, whose sheen lifted a figure's darkest tones from 7 to 29 of 255 and halved its colour;
@@ -78,7 +80,7 @@ In the studio: Add-ons, Game-ready. From the command line:
     ./lab addon run game-ready prop --input model=output/finish/<run>/<name>_5k.glb --input front=+z \
         --input axis=height --input size=0.8 --input lods=2500,1000 --input collider=box
 
-The entry is tested without Blender: `python -m pytest tests`. The scripts in `scripts/` come from the branch
+The entry and the glow's own-hue rings are tested without Blender: `python -m pytest tests`. The scripts in `scripts/` come from the branch
 [`feat/game-ready`](https://github.com/Ahnyth/image-to-3dlab/tree/feat/game-ready) of my AssetFurnace fork, where
 their own tests live; `extra/` holds the two checks the core does not ship yet (the colour comparison and the
 outline check of [image-to-3dlab#292](https://github.com/Bingeljell/image-to-3dlab/pull/292)).
